@@ -1,35 +1,51 @@
-'use client'
+// 'use client'
 
-import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
-import { QueryClient } from '@tanstack/react-query'
-import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
+// import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
+// import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+// import {
+//   Persister,
+//   PersistQueryClientProvider,
+// } from '@tanstack/react-query-persist-client'
+// import { useEffect, useState } from 'react'
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-      gcTime: 1000 * 60 * 60 * 24, // 24 hours
-      staleTime: Infinity,
-    },
-  },
-})
+// const queryClient = new QueryClient({
+//   defaultOptions: {
+//     queries: {
+//       refetchOnWindowFocus: false,
+//       staleTime: Infinity,
+//       gcTime: 1000 * 60 * 60 * 24, // 24h
+//     },
+//   },
+// })
 
-export function ReactQueryProvider({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  const asyncStoragePersister = createAsyncStoragePersister({
-    storage: window.localStorage,
-    key: 'questions-cache',
-  })
+// export function ReactQueryProvider({
+//   children,
+// }: {
+//   children: React.ReactNode
+// }) {
+//   const [persister, setPersister] = useState<any>(null)
+//   const [hydrated, setHydrated] = useState(false)
 
-  return (
-    <PersistQueryClientProvider
-      client={queryClient}
-      persistOptions={{ persister: asyncStoragePersister, maxAge: Infinity }}
-    >
-      {children}
-    </PersistQueryClientProvider>
-  )
-}
+//   useEffect(() => {
+//     const asyncStoragePersister = createAsyncStoragePersister({
+//       storage: window.localStorage,
+//       key: 'questions-cache',
+//     })
+//     setPersister(asyncStoragePersister)
+//     setHydrated(true)
+//   }, [])
+
+//   // if persister is not ready, fallback to QueryClientProvider without persistence
+//   if (!hydrated) {
+//      return <>{children}</>
+//   }
+
+//   return (
+//     <PersistQueryClientProvider
+//       client={queryClient}
+//       persistOptions={{ persister: persister, maxAge: Infinity }}
+//     >
+//       {children}
+//     </PersistQueryClientProvider>
+//   )
+// }

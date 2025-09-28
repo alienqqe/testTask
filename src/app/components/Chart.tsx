@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query'
 import React, { useMemo, useState } from 'react'
 import { fetchQuestions } from '../utils/fetchQuestions'
 import { QuestionsType } from '../types/QuestionsType'
-import { MoonLoader } from 'react-spinners'
 import {
   Bar,
   BarChart,
@@ -13,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import Loader from './Loader'
 
 const Chart = () => {
   const {
@@ -70,12 +70,7 @@ const Chart = () => {
     }))
   }, [filteredQuestions])
 
-  if (isLoading || isFetching)
-    return (
-      <div className='flex justify-center items-center flex-col w-screen h-screen  '>
-        <MoonLoader color='#59c01c' />
-      </div>
-    )
+  if (isLoading || isFetching) return <Loader />
   if (error || !questions) return <div>Error loading questions</div>
 
   return (

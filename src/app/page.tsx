@@ -1,12 +1,11 @@
-import Chart from "./components/Chart";
-import Navbar from "./components/Navbar";
+import Navbar from './components/Navbar'
+import ChartWrapper from './components/ChartWrapper'
 
-
-export default function Home() {
+export default async function Home() {
   return (
-   <>
-    <Navbar />
-    <Chart />
-   </>
-  );
+    <>
+      <Navbar />
+      <ChartWrapper />
+    </>
+  )
 }
